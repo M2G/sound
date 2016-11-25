@@ -1,29 +1,16 @@
-<p>
-hi does this work?
-</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Test page</title>
+    {% block css %}
+    {% endblock %}
 
-<a href="{{ url('homepage') }}">
-  {{ url('homepage') }}
-</a>
-
-<p>
-  {{ name }}
-</p>
-
-{# The current Request #}
-<pre>
-Request:
-{{ global.request }}
-</pre>
-
-{# The current Session #}
-<pre>
-Session:
-{{ global.session }}
-</pre>
-
-{# The debug flag #}
-<pre>
-Debug:
-{{ global.debug }}
-</pre>
+    {% block js %}
+    {% endblock %}
+</head>
+    {% block content %}
+    {% endblock %}
+    {% block basinc %}
+    {% endblock %}
+</html>

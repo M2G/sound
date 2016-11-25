@@ -1,8 +1,6 @@
 <?php
 
 $app->get('/', function () use ($app) {
-    return $app['twig']->render('index.html.twig', array(
-      'name' => 'Jimmy jimmy bob'
-    ));
+    return $app['twig']->render('main.html.twig', array());
 })
 ->bind('homepage');
