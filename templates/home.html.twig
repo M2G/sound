@@ -1,20 +1,28 @@
 {% extends 'base.html.twig' %}
 
-{% block css %}
-   {{ parent() }}
-   <link rel="stylesheet" href="css/main.css">
-{% endblock %}
-
-{% block javascripts %}
-   {{ parent() }}
-{% endblock %}
-
 {% block content %}
+  <main id="main" class="l-container" ng-controller="searchCtrl" ng-cloak>
+    <form ng-submit="onSubmit()">
+      <div class="form-group">
+        <div class="input-group">
+          <input type="text" class="form-control" ng-model="searchTerm" placeholder="Rechercher un nom d'artiste, de groupe, ou de genre...">
+          <span class="input-group-btn">
+            <button class="btn btn-secondary" type="submit">Rechercher</button>
+          </span>
+        </div>
+      </div>
+    </form>
 
-   {{dump('hi')}}
+    <div id="search-results" class="c-results" ng-if="searchResults.length > 0">
+      <div ng-repeat="track in searchResults">
+      {% verbatim %}
+        <p>{{ track.title }}</p>
+        <audio controls>
+          <source ng-src="{{ track.stream_url }}" type="">
+        </audio>
+      {% endverbatim %}
+      </div>
+    </div>
 
-
-
-   {% verbatim %}
-   {% endverbatim %}
+  </main>
 {% endblock %}
