@@ -1,54 +1,79 @@
 {% extends 'base.html.twig' %}
 
 {% block content %}
-  {# On vérifie s'il y a des messages flash à montrer #}
-  {% for alert in app.session.flashbag.get('connexion') %}
-    <div class="error-message">
-      <div class="alert"><strong>{{ alert }}</strong></div>
-    </div>
-  {% endfor %}
+  <main class="l-container">
 
-  {#
-    Parce que nous l'avons configuré avant, le service sécurité de Silex nous
-    donne cette fonction de base dans tous les templates twig.
-  #}
-  {% if is_granted('ROLE_USER') %}
-    <p>Bienvenue {{ global.user }}!</p>
-    {# Ce chemin 'logout' est généré automatiquement #}
-    <p><a href="{{ path('logout') }}">Déconnexion</a></p>
-  {% else %}
-    {# Ce chemin 'login_check' est généré automatiquement #}
-    <form action="{{ path('login_check') }}" method="post">
-        <p><label for="username">E-mail : </label><input id="username" type="text" name="_username" value=""></p>
-        <p><label for="password">Mot de passe : </label><input id="password" type="password" name="_password"></p>
-        <p><input type="submit" value="Connéxion"></p>
-        {% if error %}
-            <div class="error">{{ error }}</div>
+    {#
+      Parce que nous l'avons configuré avant, le service sécurité de Silex nous
+      donne cette fonction de base dans tous les templates twig.
+    #}
+    <nav class="navbar navbar-light bg-faded">
+      <ul class="nav navbar-nav">
+        {% if is_granted('ROLE_USER') %}
+          <li class="nav-item">
+            <span class="nav-link" href="{{ path('login') }}">
+              Bienvenue {{ global.user }}!
+            </span>
+          </li>
+          <li class="nav-item">
+            {# Ce chemin 'logout' est généré depuis app/config/security.php #}
+            <a class="nav-link" href="{{ path('logout') }}">
+              Déconnexion
+            </a>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{{ path('login') }}">
+              Connéxion
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{{ path('register') }}">
+              Inscription
+            </a>
+          </li>
         {% endif %}
-    </form>
-    <a href="{{ path('register') }}">Inscription</a>
-  {% endif %}
+      </ul>
+    </nav>
 
-  <main id="main" class="l-container" ng-controller="searchCtrl" ng-cloak>
-    <form ng-submit="onSubmit()">
-      <div class="form-group">
-        <div class="input-group">
-          <input type="text" class="form-control" ng-model="searchTerm" placeholder="Rechercher un nom d'artiste, de groupe, ou de genre...">
-          <span class="input-group-btn">
-            <button class="btn btn-secondary" type="submit">Rechercher</button>
-          </span>
-        </div>
+    {# Décommente ce bloc pour voir plein de trucs interessants ! #}
+    {## }
+    {{ dump(global.session) }}
+    {{ dump(global.user) }}
+    {##}
+
+    {# On vérifie s'il y a des messages flash à montrer #}
+    {% for alert in app.session.flashbag.get('connexion') %}
+      <div class="error-message">
+        <div class="alert"><strong>{{ alert }}</strong></div>
       </div>
-    </form>
+    {% endfor %}
 
-    <div id="search-results" class="c-results" ng-if="searchResults.length > 0">
-      <div ng-repeat="track in searchResults">
-      {% verbatim %}
-        <p>{{ track.title }}</p>
-        <audio controls>
-          <source ng-src="{{ track.stream_url }}" type="">
-        </audio>
-      {% endverbatim %}
+    <div class="container" id="main" ng-controller="searchCtrl" ng-cloak>
+      <div class="row">
+        <div class="col-sm-12">
+          <form ng-submit="onSubmit()">
+            <div class="form-group">
+              <div class="input-group">
+                <input type="text" class="form-control" ng-model="searchTerm" placeholder="Rechercher un nom d'artiste, de groupe, ou de genre...">
+                <span class="input-group-btn">
+                  <button class="btn btn-secondary" type="submit">Rechercher</button>
+                </span>
+              </div>
+            </div>
+          </form>
+
+          <div id="search-results" class="c-results" ng-if="searchResults.length > 0">
+            <div ng-repeat="track in searchResults">
+            {% verbatim %}
+              <p>{{ track.title }}</p>
+              <audio controls>
+                <source ng-src="{{ track.stream_url }}" type="">
+              </audio>
+            {% endverbatim %}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

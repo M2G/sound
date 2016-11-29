@@ -29,3 +29,7 @@ ng\:form {
   margin: 0 auto;
   max-width: 800px;
 }
+
+.container .row {
+  margin-top: 1em;
+}

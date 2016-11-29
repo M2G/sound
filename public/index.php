@@ -9,6 +9,7 @@ $app = require_once __DIR__.'/../app/main.php';
 // Importer les controllers
 require __DIR__.'/../app/controllers/homepage.php';
 require __DIR__.'/../app/controllers/register.php';
+require __DIR__.'/../app/controllers/login.php';
 
 // Configurer l'application en mode debug
 $app['debug'] = true;

@@ -31,7 +31,12 @@ if (!$schema->tablesExist('users')) {
 
     $app['db']->insert('users', array(
       'username' => 'admin',
-      'password' => 'BFEQkknI/c+Nd7BaG7AaiyTfUFby/pkMHy3UsYqKqDcmvHoPRX/ame9TnVuOV2GrBH0JK9g4koW+CgTYI9mK+w==',
-      'roles' => 'ROLE_USER'
+      'password' => '$2y$13$GbW1/LKOC7BJx4WX4GhAY.PBeQyImzyhRcHUbKmLhOEq641KQ.Rp2',
+      'roles' => 'ROLE_ADMIN'
     ));
 }
+
+// On définit qu'un admin peut faire tout ce qu'un User peut faire
+$app['security.role_hierarchy'] = array(
+    'ROLE_ADMIN' => array('ROLE_USER')
+);
