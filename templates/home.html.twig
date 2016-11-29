@@ -1,18 +1,32 @@
 {% extends 'base.html.twig' %}
 
 {% block content %}
+  {# On vérifie s'il y a des messages flash à montrer #}
+  {% for alert in app.session.flashbag.get('connexion') %}
+    <div class="error-message">
+      <div class="alert"><strong>{{ alert }}</strong></div>
+    </div>
+  {% endfor %}
+
+  {#
+    Parce que nous l'avons configuré avant, le service sécurité de Silex nous
+    donne cette fonction de base dans tous les templates twig.
+  #}
   {% if is_granted('ROLE_USER') %}
-    <p>Welcome {{ app.security.token.user.username }}!</p>
-    <p><a href="{{ path('logout') }}">Log out</a></p>
+    <p>Bienvenue {{ global.user }}!</p>
+    {# Ce chemin 'logout' est généré automatiquement #}
+    <p><a href="{{ path('logout') }}">Déconnexion</a></p>
   {% else %}
+    {# Ce chemin 'login_check' est généré automatiquement #}
     <form action="{{ path('login_check') }}" method="post">
-        <p><label for="username">Username: </label><input id="username" type="text" name="_username" value="{{ last_username }}"></p>
-        <p><label for="password">Password: </label><input id="password" type="password" name="_password"></p>
-        <p><input type="submit" value="Log in"></p>
+        <p><label for="username">E-mail : </label><input id="username" type="text" name="_username" value=""></p>
+        <p><label for="password">Mot de passe : </label><input id="password" type="password" name="_password"></p>
+        <p><input type="submit" value="Connéxion"></p>
         {% if error %}
             <div class="error">{{ error }}</div>
         {% endif %}
     </form>
+    <a href="{{ path('register') }}">Inscription</a>
   {% endif %}
 
   <main id="main" class="l-container" ng-controller="searchCtrl" ng-cloak>

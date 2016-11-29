@@ -3,9 +3,10 @@
 {% block content %}
   <main id="main" class="l-container">
     <form action="#" method="post">
-    {{ form_widget(form) }}
+      {# avec le Twig Bridge, nous avons cette fonction pour générer les forms #}
+      {{ form_widget(form) }}
 
-    <input type="submit" name="submit" />
+      <input type="submit" name="submit" />
     </form>
   </main>
 {% endblock %}

@@ -1,15 +1,17 @@
 <?php
 
-// bootstrap application
+// Importer toutes les dépendances chargées automatiquement par composer
 require_once __DIR__.'/../vendor/autoload.php';
 
-// import main app
+// Importer le coeur de notre application
 $app = require_once __DIR__.'/../app/main.php';
 
-require __DIR__.'/../app/controllers.php';
+// Importer les controllers
+require __DIR__.'/../app/controllers/homepage.php';
+require __DIR__.'/../app/controllers/register.php';
 
-// set debug mode
+// Configurer l'application en mode debug
 $app['debug'] = true;
 
-// launch app
+// Lance l'application
 $app->run();
