@@ -30,9 +30,13 @@ $app->register(new Silex\Provider\TranslationServiceProvider(), array(
 
 $app->register(new DoctrineServiceProvider(), array(
     'db.options' => array(
-        'driver' => 'pdo_sqlite',
-        'path'   => __DIR__.'/app.db',
-    ),
+        'driver'    => 'pdo_mysql',
+        'host'      => 'localhost',
+        'dbname'    => 'silex',
+        'user'      => 'root',
+        'password'  => 'root',
+        'charset'   => 'utf8',
+    )
 ));
 
 $app->register(new Silex\Provider\AssetServiceProvider(), array(
@@ -48,11 +52,27 @@ $app['twig'] = $app->extend('twig', function ($twig, $app) {
 $app['twig.path'] = array(__DIR__.'/../templates');
 $app['twig.options'] = array('cache' => __DIR__.'/../var/cache/twig');
 
+require_once __DIR__.'/userprovider.php';
+require_once __DIR__.'/migrate.php';
+
 $app->register(new SecurityServiceProvider(), array(
     'security.firewalls' => array(
-        'unsecured' => array(
-            'anonymous' => true
-        )
+        // 'foo' => array('pattern' => '^/foo'), // Example of an url available as anonymous user
+        'default' => array(
+            'pattern' => '^.*$',
+            'anonymous' => true, // Needed as the login path is under the secured area
+            'form' => array('login_path' => '/', 'check_path' => 'login_check'),
+            'logout' => array('logout_path' => '/logout'), // url to call for logging out
+            'users' => function () use ($app) {
+                // Specific class App\User\UserProvider is described below
+                return new UserProvider($app['db']);
+            },
+        ),
+    ),
+    'security.access_rules' => array(
+        // You can rename ROLE_USER as you wish
+        // array('^/.+$', 'ROLE_USER'),
+        // array('^/foo$', ''), // This url is available as anonymous user
     )
 ));
 
