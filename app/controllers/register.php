@@ -1,5 +1,6 @@
 <?php
 
+use Silex\Application;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
@@ -67,5 +68,10 @@ $app->match('/inscription', function (Request $request) use ($app) {
         'title' => 'Inscription',
         'form' => $form->createView()
     ));
+})
+->before(function (Request $request, Application $app) {
+    if ($app['security.authorization_checker']->isGranted('ROLE_USER')) {
+        return $app->redirect($app['url_generator']->generate('homepage'));
+    }
 })
 ->bind('register');

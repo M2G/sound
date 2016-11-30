@@ -35,8 +35,3 @@ if (!$schema->tablesExist('users')) {
       'roles' => 'ROLE_ADMIN'
     ));
 }
-
-// On définit qu'un admin peut faire tout ce qu'un User peut faire
-$app['security.role_hierarchy'] = array(
-    'ROLE_ADMIN' => array('ROLE_USER')
-);
