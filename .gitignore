@@ -1,9 +1,0 @@
-.vagrant
-vendor
-var/cache/*
-node_modules
-cache
-*.log
-public/js
-public/css
-.DS_Store

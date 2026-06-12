@@ -3,11 +3,10 @@
 use Silex\Application;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
-use Symfony\Component\Form\Extension\Core\Type\EmailType;
+// use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
-
 use SoundCloudApp\Providers\UserProvider;
 
 // Gère la route de l'inscription
@@ -18,9 +17,10 @@ $app->match('/inscription', function (Request $request) use ($app) {
     $form = $app['form.factory']->createBuilder(FormType::class, $data)
     ->add(
         'username',
-        EmailType::class,
+        TextType::class,
         array(
-            'label' => 'E-mail :'
+          'label' => false,
+          'attr' => array('placeholder' => 'Username', 'class' => 'form-control'),
         )
     )
     ->add(
@@ -28,8 +28,14 @@ $app->match('/inscription', function (Request $request) use ($app) {
         RepeatedType::class,
         array(
             'type' => PasswordType::class,
-            'first_options'  => array('label' => 'Mot de passe :'),
-            'second_options' => array('label' => 'Confirmation de mot de passe :'),
+            'invalid_message' => 'The password fields must match.',
+            'required' => true,
+            'first_options' => array(
+            'label' => false,
+            'attr' => array('placeholder' => 'Mot de passe', 'class' => 'form-control')),
+            'second_options' => array(
+            'label' => false,
+            'attr' => array('placeholder' => 'Confirmation de mot de passe', 'class' => 'form-control')),
         )
     )
     ->getForm();
@@ -61,12 +67,14 @@ $app->match('/inscription', function (Request $request) use ($app) {
             return $app->redirect($app['url_generator']->generate('homepage'));
         } else {
             // Il faudrait gérer le case où l'utilisateur existe déjà ici
+            
+            // return $message('This user already exists');
         }
     }
 
     return $app['twig']->render('register.html.twig', array(
         'title' => 'Inscription',
-        'form' => $form->createView()
+        'form' => $form->createView() // permet à la vue d'afficher ce formulaire.
     ));
 })
 ->before(function (Request $request, Application $app) {

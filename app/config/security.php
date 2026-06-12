@@ -1,7 +1,6 @@
 <?php
 
 use Silex\Provider\SecurityServiceProvider;
-
 use SoundCloudApp\Providers\UserProvider;
 
 // Configure le formulaire de connexion (ceci est natif au Silex/Symfony)

@@ -12,9 +12,12 @@ $app = require_once __DIR__.'/../app/main.php';
 require __DIR__.'/../app/controllers/homepage.php';
 require __DIR__.'/../app/controllers/register.php';
 require __DIR__.'/../app/controllers/login.php';
+require __DIR__.'/../app/controllers/playlist.php';
+require __DIR__.'/../app/controllers/list.php';
+require __DIR__.'/../app/controllers/edit.php';
 
 // Configurer l'application en mode debug
-// $app['debug'] = true;
+$app['debug'] = true;
 
 if ($app['debug'] == true) {
     // Activer la barre de debug Symfony
